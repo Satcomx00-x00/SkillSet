@@ -12,10 +12,10 @@
     "skillset-nextlevel-ui-ux-pro-max": {
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
       "ref": "main",
-      "commit": "6ec2bb58334ca3014573c4cbd4834ee3a40afd9d",
+      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
       "path": ".claude/skills/ui-ux-pro-max",
       "license": "MIT License",
-      "integrity": "sha256-Ir8+VZmdTS/xX7fYT/qJdrylmVfv8LvcAv8/jEqMqZU="
+      "integrity": "sha256-TVOUw1jUYKJW0oLsdk6/GJRhPxilcM6Ix7RhEvf/wac="
     },
     "skillset-vercel-web-design-guidelines": {
       "repo": "vercel-labs/agent-skills",
