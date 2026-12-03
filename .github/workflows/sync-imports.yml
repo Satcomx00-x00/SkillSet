@@ -24,8 +24,12 @@ jobs:
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile --cwd .skillset
       - run: "[ -f topic/skillset.json ] && bun .skillset/src/cli.ts sync topic || true"
+      # Gate here: PRs opened with GITHUB_TOKEN don't run CI without manual approval.
+      - run: bun .skillset/src/cli.ts validate topic
       - uses: peter-evans/create-pull-request@v7
         with:
+          # Optional PAT/App token so the PR's own `validate` check runs unattended.
+          token: "${{ secrets.SYNC_TOKEN || github.token }}"
           path: topic
           base: "${{ matrix.topic }}"
           branch: "sync/${{ matrix.topic }}"
