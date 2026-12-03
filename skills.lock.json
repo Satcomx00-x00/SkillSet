@@ -4,7 +4,7 @@
     "skillset-addyosmani-documentation-and-adrs": {
       "repo": "addyosmani/agent-skills",
       "ref": "main",
-      "commit": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
       "path": "skills/documentation-and-adrs",
       "license": "MIT License",
       "integrity": "sha256-VN6+rde74SxVCMxkYfz1nvHtCPinePAGSRWfLf5U2Y0="
@@ -12,7 +12,7 @@
     "skillset-mattpocock-writing-shape": {
       "repo": "mattpocock/skills",
       "ref": "main",
-      "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
       "path": "skills/in-progress/writing-shape",
       "license": "MIT License",
       "integrity": "sha256-G8zXEeu0+qvf6QzcGxtYmSakofJG51l9lTwAdmz1B0w="
