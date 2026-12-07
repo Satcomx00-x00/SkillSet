@@ -4,15 +4,15 @@
     "skillset-addyosmani-documentation-and-adrs": {
       "repo": "addyosmani/agent-skills",
       "ref": "main",
-      "commit": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
       "path": "skills/documentation-and-adrs",
       "license": "MIT License",
-      "integrity": "sha256-VN6+rde74SxVCMxkYfz1nvHtCPinePAGSRWfLf5U2Y0="
+      "integrity": "sha256-8YEv/B99P0pHazB20K3KSgepqMere0/h+atjLOfx8Pk="
     },
     "skillset-mattpocock-writing-shape": {
       "repo": "mattpocock/skills",
       "ref": "main",
-      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
       "path": "skills/in-progress/writing-shape",
       "license": "MIT License",
       "integrity": "sha256-G8zXEeu0+qvf6QzcGxtYmSakofJG51l9lTwAdmz1B0w="
@@ -20,26 +20,26 @@
     "skillset-riekelt-documenting-legacy-codebases": {
       "repo": "riekelt/technical-writer",
       "ref": "main",
-      "commit": "85e53729dd959a2795d593d6769068e342cf3486",
+      "commit": "d6c17be81adad54ee9b0fc90af54e3817846011d",
       "path": "plugins/technical-writer/skills/documenting-legacy-codebases",
       "license": "MIT License",
-      "integrity": "sha256-SyKygiI/fewpmBW8KDqZe7kKnMV3vZ85/yE6NMJr7s0="
+      "integrity": "sha256-/Bx/UCft2awnOUzIUIjQaygLLjPGbrQshO1yRYfqM2Y="
     },
     "skillset-riekelt-reviewing-technical-prose": {
       "repo": "riekelt/technical-writer",
       "ref": "main",
-      "commit": "85e53729dd959a2795d593d6769068e342cf3486",
+      "commit": "d6c17be81adad54ee9b0fc90af54e3817846011d",
       "path": "plugins/technical-writer/skills/reviewing-technical-prose",
       "license": "MIT License",
-      "integrity": "sha256-mE1eRanqU6V8Yky/ybreA/2XcFwqsX82h1KisINIfck="
+      "integrity": "sha256-6P3lyLcvLeNlum5CCPq+ClsDmdYsff5g+nMd2XwaDpU="
     },
     "skillset-riekelt-technical-writing": {
       "repo": "riekelt/technical-writer",
       "ref": "main",
-      "commit": "85e53729dd959a2795d593d6769068e342cf3486",
+      "commit": "d6c17be81adad54ee9b0fc90af54e3817846011d",
       "path": "plugins/technical-writer/skills/technical-writing",
       "license": "MIT License",
-      "integrity": "sha256-J1IukGbXQ5DlNnv7j+XamWol/5I2YKIZZwMDq3zI5EM="
+      "integrity": "sha256-2taKHl6hUqO5SsTXjtrTj/yxB7IyhyVGqisAOxf3iTc="
     },
     "skillset-vercel-writing-guidelines": {
       "repo": "vercel-labs/agent-skills",
