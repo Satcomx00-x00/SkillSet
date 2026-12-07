@@ -4,7 +4,7 @@
     "skillset-aaron-site-structure-optimizer": {
       "repo": "aaron-he-zhu/aaron-marketing-skills",
       "ref": "main",
-      "commit": "432820f83c2a4c7ecdd2de9cdffe6756c03f12a3",
+      "commit": "32d48647cb7617f42e304b8d56018ec2f1ac7abf",
       "path": "seo-geo/tune/site-structure-optimizer",
       "license": "Apache License",
       "integrity": "sha256-VO4ZlLfntkW4iuF44SZnyy0Yp2RsE1Mfj31b6QTRU7Y="
@@ -20,10 +20,10 @@
     "skillset-coreyhaines-seo-audit": {
       "repo": "coreyhaines31/marketingskills",
       "ref": "main",
-      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
       "path": "skills/seo-audit",
       "license": "MIT License",
-      "integrity": "sha256-/MBhvB5mBPps5PegKX2JmOiRRAJ/sHNd8Ci+c1NPx5Y="
+      "integrity": "sha256-bWH0DV9dpbSccXSHyfU7bffH2ZzLYhcNXQuDtfB/Z3c="
     }
   }
 }
