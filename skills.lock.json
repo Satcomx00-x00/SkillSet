@@ -4,7 +4,7 @@
     "skillset-apollo-rust-best-practices": {
       "repo": "apollographql/skills",
       "ref": "main",
-      "commit": "8d0129fdc96a1b80d999a6682e48fc11e137dc09",
+      "commit": "02e1fc572a830921a7109d34b566289d05117389",
       "path": "skills/rust-best-practices",
       "license": "MIT License",
       "integrity": "sha256-ngHgXAagi84xXpA41i3fgMECsJyoyLeGPEghNo3+LHs="
@@ -12,15 +12,15 @@
     "skillset-rust-anything": {
       "repo": "erkamyaman/rust-anything",
       "ref": "main",
-      "commit": "a66c22bb3cebbdcbfbb6f4e7c46353159be7b3bf",
+      "commit": "9dde0cbec5d146f7d902fc3a61b66f96f15b92a1",
       "path": "skills/rust-anything",
       "license": null,
-      "integrity": "sha256-SliJFCP5Cl4efqrHeCyuQrjL/m77j6R+OluArI7i6tc="
+      "integrity": "sha256-dVB0Dda9uan3RiEgTt1w8Rzb/JGi+VwkXFSRvyGRTys="
     },
     "skillset-wshobson-rust-async-patterns": {
       "repo": "wshobson/agents",
       "ref": "main",
-      "commit": "c96b5f6552dba32e4492307493ee613581430715",
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
       "path": "plugins/systems-programming/skills/rust-async-patterns",
       "license": "MIT License",
       "integrity": "sha256-2B3ZF3xXXhyxqiLChA3FZjxcbPSqdnW64NnBDEn9RXo="

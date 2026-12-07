@@ -1,8 +1,9 @@
 # PHP ports
 
 The bridge is a JSON dispatcher over PHP's FFI extension: a unit's top-level functions with scalar,
-string, list and assoc-array parameters. Classes, `public static` methods, `callable` and class
-parameters, references, `...$args` and generators stay in PHP. Each call costs about 1 µs, so
+string, list and assoc-array parameters, and parameters taken by reference (`int &$n`), which the
+port takes as `&mut`. Classes, `public static` methods, `callable` and class parameters, `...$args`
+and generators stay in PHP. Each call costs about 1 µs, so
 `bench` shows small functions slower than PHP. There is no `shadow` and no `--batch`: once `diff`
 passes, require the generated `php/<crate>.php` (`foo-rs` gives `php/foo_rs.php`) where the app
 required the original. It replaces that file, so whatever else the file holds (classes, constants,
@@ -12,7 +13,8 @@ functions kept in PHP) moves to a file that stays required.
 
 - **Errors**: `Err("TypeError: message")` throws that class, and so does a namespaced class name
   (`Err("App\\Errors\\ParseError: message")`) when the class exists; any other text throws a
-  `RuntimeException`. `diff` compares the class, not the message. The original's own parameter
+  `RuntimeException`. `diff` compares the class, not the message (both after
+  `record --messages`). The original's own parameter
   types run in the generated wrapper too, so a `TypeError` for a wrong argument happens before Rust.
 - **null**: `?int` and `int|null` are `Option<i64>`.
 - **Numbers**: an `int` that overflows becomes a float (`PHP_INT_MAX + 1` is
