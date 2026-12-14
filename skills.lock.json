@@ -12,15 +12,15 @@
     "skillset-nextlevel-ui-ux-pro-max": {
       "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
       "ref": "main",
-      "commit": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
+      "commit": "dc798091282c826f85948d65968ac75492e62b9d",
       "path": ".claude/skills/ui-ux-pro-max",
       "license": "MIT License",
-      "integrity": "sha256-TVOUw1jUYKJW0oLsdk6/GJRhPxilcM6Ix7RhEvf/wac="
+      "integrity": "sha256-1R6d8L5WiSu05FL1/EBpF3Y6HPd1cYxA0dzA/u86KUU="
     },
     "skillset-vercel-web-design-guidelines": {
       "repo": "vercel-labs/agent-skills",
       "ref": "main",
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "path": "skills/web-design-guidelines",
       "license": null,
       "integrity": "sha256-w/K5Ga1T1iGUb5hq+x2R1gUVfGdK05G6NBfTXCjF1hU="
