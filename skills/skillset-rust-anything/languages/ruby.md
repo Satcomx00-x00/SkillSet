@@ -5,10 +5,20 @@ The bridge is a magnus extension that defines the same modules. Types come from 
 body does arithmetic with it, else `serde_json::Value`. `*args`, `**options`, blocks and methods
 that `yield` stay in Ruby. Building the extension needs Ruby 3.
 
+<!-- skillunit:start lang-ruby-from-tests -->
+Run `record <crate> --from-tests -- bundle exec rspec` to sample test calls. The limit is
+1,000 calls per exported function. Pass keyword arguments in `--inputs` via `"kwargs": {...}`.
+<!-- skillunit:end lang-ruby-from-tests -->
+
 ## Constructs
 
-- **Errors**: `Err("ArgumentError: message")` raises that class; any other text raises a
-  `RuntimeError`. `diff` compares the exception class, not the message.
+- **Errors**: `Err("ArgumentError: message")` raises that class (`Err("Textkit::ParseError: m")`
+  for a nested one) with exactly that message: `Class.new(message)` when that keeps it, else the
+  class allocated and given the message by `Exception#initialize` alone (instance variables its
+  `initialize` sets stay `nil`), so an `initialize` that takes other arguments or rewrites the
+  message (`super("record #{id} not found")`) works. Any other text raises a `RuntimeError`.
+  `diff` and the shadow compare the exception class, not the message (both after
+  `record --messages`).
 - **nil**: `[String, nil]` is `Option<String>`. An index out of range returns `nil` instead of
   failing (`"abc"[5]`, `[1, 2, 3][0, -1]`), and the next method call on it raises
   `NoMethodError`: port that raise, never a Rust panic.
