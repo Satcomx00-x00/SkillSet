@@ -1,13 +1,13 @@
 ---
 name: skillset-riekelt-technical-writing
-description: Use when writing, restructuring, or revising any technical document - specs, design docs, READMEs, reference documentation, plans, reports - or any prose that must survive being read twice by someone in a hurry. Encodes the house style, the truth and sourcing rules, and the banned-constructions list. Use whenever you produce repository-bound text longer than a paragraph, even if nobody says "document". Foundation for the sibling document-type skills.
+description: "Load for any technical writing, editing, or review: READMEs, guides, specs, design docs, decision records, runbooks, postmortems, changelogs, tickets, API references, diagrams. When a narrower skill also matches, load both: it builds on this one's rules. Not for code, commit messages, chat replies, or marketing copy."
 ---
 
 # Technical writing
 
 ## Overview
 
-House style for technical documents. The rules are in English; documents keep their own language: a Dutch document is written and reviewed in Dutch. The structural and truth rules apply in any language; the vocabulary lists in `references/style.md` are English-specific and other languages carry their own. Core principle: **a document states current, verified behavior, conclusion first, with every claim traceable to a source, and every fact living in exactly one place.** A thin document beats an overstated one.
+House style for technical documents. The rules are in English; documents keep their own language: a document in another language is written and reviewed in that language. The structural and truth rules apply in any language; the vocabulary lists in `references/style.md` are English-specific and other languages carry their own. Core principle: **a document states current, verified behavior, conclusion first, with every claim traceable to a source, and every fact living in exactly one place.** A thin document beats an overstated one.
 
 These rules govern documents, not chat replies. Length and section rules apply to running prose, not to reference lists like this file.
 
