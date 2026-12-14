@@ -16,12 +16,16 @@ https://github.com/erkamyaman/rust-anything/blob/main/docs/research/whole-app-po
 
 A whole-app port outlasts one session, so `rust/MAP.md` carries it between sessions: the goal,
 an index of the ADRs in `DECISIONS.md`, every unit of the plan with its state (`open`,
-`claimed by <session> <date>`, `done`), open questions, and what is out of scope. Write it after
-the grilling and keep it current; it points to the other files and never copies them.
+`claimed by <session> <date and time>`, `done`), open questions, and what is out of scope. Write
+it after the grilling and keep it current; it points to the other files and never copies them.
 
 A session **claims** one unit in the map before it starts, ports that unit, and marks it `done`
-with its gate and replay results. A claimed unit belongs to its session: pick another. A new
-session starts by reading `MAP.md`, then `HANDOFF.md` when there is one.
+with its gate and replay results. A claim names the cases it means to close and the paths it will
+change (`rust/<crate>/`, `rust/app/src/units/<unit>.rs`). Before editing, read the other claims
+and pick a unit whose paths do not overlap; a claimed unit belongs to its session. A claim informs
+and never locks: renew its time at each checkpoint, and a claim not renewed for two hours has
+lapsed, so another session may take the unit and says so in the map. A new session starts by
+reading `MAP.md`, then `HANDOFF.md` when there is one.
 
 `rust-anything map --write` generates `rust/PORT_MAP.md` from the crates themselves: functions in
 Rust and kept in the original, cases, last `diff`, glue that still falls back, units not ported,
@@ -119,21 +123,49 @@ Never accept noise silently: an `order` or `lines` case is exactly the behavior 
 for real in a port. Ask the user about each one in the grilling (is the order part of the
 contract? should the output be sorted?), and narrow a `lines` wildcard by hand, or with an input
 that makes the output stable, where you can. Normalize noise in the case, never in the port.
-`rust-anything app record <repo> -- <command that runs the original>` does all of this: the
-app's documented examples, `--inputs` for the tests, workloads and error paths you collect, the
-traps, two runs, `--normalize` for named noise. A CLI's cases are trycmd files in
-`rust/app-cases/`. For a server add `--http`: the command starts it, taking its port from `PORT`
-or `{port}` (`--port` if it is fixed), and requests come from `curl` lines in its docs and
-`--inputs` (`{"method", "path", "headers", "body"}`), stored in `rust/app-cases/http/`. A PHP
-server runs as `php -S 127.0.0.1:{port} router.php`; a C# app is recorded built
-(`dotnet out/app.dll`, a server with `--urls http://127.0.0.1:{port}`). If the
-app sends email, calls webhooks or APIs, or writes a database, record those too: `--effects
-http,smtp` (and `--effect-env VAR=KIND` for its own URL or mail settings), `--db-reset` and
-`--db-dump` for the database. Ask the user for the reset and dump commands when the database is
-not a local file. Then `rust-anything app replay <repo>`: the original must pass 100%. Flags are
-saved in `rust/app-cases/rust-anything.json`; see
+
+<!-- skillunit:start cli-app-record -->
+Run `rust-anything app record <repo> -- <command that runs the original>`. It runs the
+app's documented examples, `--inputs` and traps twice. Use `--no-traps` to skip the traps
+and `--normalize` for named noise. `--fresh <path>` copies a snapshot into a clean working
+directory before every CLI case or each HTTP server start. `--no-fresh` clears this setting.
+Use `--sandbox` to isolate the original. On Linux, `--sandbox` cannot run with `--http` or
+`--effects` because the server and effect sinks need loopback.
+
+- CLI cases are trycmd files in `rust/app-cases/`. Use `--stderr` with `exact` or `status-only`
+  for failing commands.
+- For servers add `--http`. The server takes the port from `PORT` or `{port}`. Use `--port`
+  for a fixed port, `--arg` for server arguments, and `--ready "GET /health"` with
+  `--ready-timeout` to check startup. For HTTP status 400 and above, `--error-bodies`
+  accepts `exact` (default) or `status-only`. Requests come from documented `curl` lines
+  and `--inputs`, and are saved under `rust/app-cases/http/`.
+- For email, webhooks or API calls, use `--effects http,smtp` with `--effect-env VAR=KIND`
+  for connection settings and `--effect-response` for canned HTTP replies. Use `--db-reset`
+  and `--db-dump` for a database. Ask the user for the commands when it is not a local file.
+
+Run `rust-anything app replay <repo>` and confirm the original passes 100% of cases.
+<!-- skillunit:end cli-app-record -->
+
+A PHP server runs as `php -S 127.0.0.1:{port} router.php`; a C# app is recorded built
+(`dotnet out/app.dll`, a server with `--urls http://127.0.0.1:{port}`). Flags are saved in `rust/app-cases/rust-anything.json`; see
 [Saved settings](https://github.com/erkamyaman/rust-anything/blob/main/docs/whole-apps.md#saved-settings-rustapp-casesrust-anythingjson)
 for which settings stick, merge, or clear on re-record.
+
+When later HTTP requests need an ID returned by an earlier one, use the opt-in
+[response bindings](https://github.com/erkamyaman/rust-anything/blob/main/docs/whole-apps.md#requests-that-depend-on-a-previous-response)
+in the inputs file: capture the ID, bind later path segments, and check response references.
+Keep business fields in the comparison; do not normalize an entire response to hide the ID.
+
+Then list what the original offers and what no case exercises yet:
+`rust-anything obligations <repo> --evidence`. Every obligation without a case comes with a
+candidate input: write the entries (lines for `--inputs`) and record again. A family listed as
+`enumerated` or `none-found` (commands, flags, routes, environment variables, error paths) is not
+proven complete: the detectors list what they recognise, and the user attests the rest. When
+the original is out of sight (an ignored `reference/` folder, an executable with no extension) or
+its language is detected wrong, write `rust/obligations-source.toml` with `lang = "python"` and
+`entry = ["reference/tool"]`: `obligations`, `--check` and `app lift` all read it. Commands and
+flags behind a dispatch the detectors cannot follow (a table of handlers, `getattr`) go under
+`commands` and `flags` in the same file, read from the original's source.
 
 ## 4. Build the front door
 
@@ -153,7 +185,8 @@ its own and proxies to it, for a library (no `main`, no server, or `--library`) 
 that lists every unit's exports. `replay` against the front door must match 100% before any unit
 moves. Count the fallbacks: the **fallback rate** is the share of cases (for a library, of public
 exports) the original still answers, and it only goes down. The code in `rust/app` is yours once
-scaffolded: `front-door` never overwrites it.
+scaffolded: `front-door` never overwrites it. If it reads a CLI or server as a library and finds
+no exports, record the app first. For a library, check that you passed its root folder.
 
 ## 5. Port every unit
 
@@ -170,7 +203,10 @@ of SKILL.md with `--end-state scaffold` (the lift deletes its bindings), then:
    `--route 'GET /users/{id}'` (axum syntax; `/path` for any method, `*` for every route no
    other unit answers). Write the glue in `rust/app/src/units/<unit>.rs` (read the arguments or
    the request, call `<crate>::port`, answer what the original answers: output and exit code, or
-   status, headers and body), then run `app wire <repo> <unit>` again. For a library,
+   status, headers and body), then run `app wire <repo> <unit>` again. A CLI unit is reached
+   through whole commands only: for a unit of helpers (an escaping function, a parser), wire the
+   commands that call them and write those commands' Rust code in the glue; never answer a
+   command in `rust/app/src/main.rs` before `units::dispatch`. For a library,
    `app wire <repo> <unit crate>` with no command or route: the unit's exports become a module of
    `rust/app`, and `wire` writes the unit's shadow; change the original package to import the
    shadow in place of the unit, so its callers reach the Rust.
@@ -188,7 +224,10 @@ for sharing.
 Units in one wave do not depend on each other, so a wave can go **in parallel**: you coordinate,
 and give each unit to its own subagent with the unit id, the `MAP.md` claim, and the files to read
 (`DECISIONS.md`, `GLOSSARY.md`, the unit's research). Each runs steps 1 to 5 of SKILL.md and
-returns its gate and diff results; you wire the units one at a time and replay after each. Turn
+returns its gate and diff results. Before wiring a unit, have a fresh agent (a different model
+when you can) review its port against the original, as step 5 of SKILL.md says; then wire the
+units one at a time and replay after each. Keep fixing and finding apart: the subagents close the
+failing cases, and a separate pass runs `fuzz --keep` and `app shadow --keep` for new ones. Turn
 every mistake a subagent made into a rule for the next: an ADR, a glossary entry, a test, or a
 port rule (`rules --add`), so the next unit cannot make it again.
 
@@ -199,17 +238,38 @@ treats as impossible, marked `// INFALLIBLE: <why>`; `gate` fails on any other i
 original returns an error, and on an error path no recorded case reaches.
 
 Stop at the checkpoints from `DECISIONS.md`, and report the units done, gate results, `replay`
-results, the fallback rate and what is left. At each checkpoint, update `MAP.md` and write
+results, the fallback rate, what is left, and the number of blockers `rust-anything obligations <repo>
+--check` lists. At each checkpoint, update `MAP.md` and write
 `rust/HANDOFF.md` for a fresh session: where the port stands (fallback rate, the wave, the next
 unit), what is in progress or broken, and links to `MAP.md`, the ADRs that matter now and the last
 replay report, plus the skill to load next (this one). Point to files; copy nothing from them.
 
 ## 6. Lift to a pure Rust app
 
-When the fallback rate is zero and every unit passes `gate`, run
-`rust-anything app lift <repo>`. It refuses until both hold and lists every blocker (cases still
-falling back, by name, or for a library the exports still only in the original; glue still a
-stub; units failing gate). Then, on a copy first, it:
+When the fallback rate is zero, every unit passes `gate` and `rust-anything obligations <repo>
+--check` lists nothing, run `rust-anything app lift <repo>`. It refuses until the first two hold
+and lists the blockers it found (cases still falling back, by name, or for a library the exports
+still only in the original; glue still a stub; units failing gate). It also refuses while the
+obligation registry is open (`rust-anything obligations <repo> --check` lists everything, and the
+`obligations_check` tool says the same). A failure before those checks (no front door, a crate
+that cannot be found, a gate error) stops with its own error and says nothing of the registry:
+run `obligations --check` yourself. There are four kinds of blocker, and for each one you record a
+case that really exercises it first; what no case can cover goes to the user, who waives it,
+attests the family or binds cases to it (see the rules below):
+
+- an obligation without a case;
+- a family that is not attested, or whose attestation no longer matches the ledger;
+- an expected file with a `...` line (narrow it with an input that makes the output stable);
+- a fallback outside the registry (see below).
+
+Before the lift, collect the fallbacks the front door still sends to the original: run it next to
+the original with `RUST_ANYTHING_FALLBACK_JOURNAL=<file>` set, over the real workload, then
+`rust-anything obligations fallbacks <journal> --repo <repo> --write --inputs <file>`. The stored
+`rust/obligations-fallbacks.jsonl` holds command lines as typed, so review it before committing.
+A journal never holds a stdin or a body: complete those entries by hand in the `--inputs` file,
+record them, and the fallback is explained by a case.
+
+Then, on a copy first, the lift:
 
 1. Deletes the fallback path and the kill switches.
 2. Turns each unit crate into a plain library of `rust/app`: no `cdylib`, bindings, generated
@@ -254,6 +314,24 @@ mismatches as shapes in `rust/app-cases/shadow/mismatches.jsonl`. With `--keep`,
 request goes to `rust/app-cases/shadow/inputs.jsonl`; `app record --inputs` on it turns them into
 cases to fix with `app replay --case`.
 
+<!-- skillunit:start cli-app-shadow-sampling -->
+Use `--path-prefix /v1` or `--sample-every <N>` to restrict `app shadow` comparisons to
+eligible `GET`, `HEAD` and `OPTIONS` requests. `--requests <N>` stops the proxy after N
+parsed requests, including those excluded from comparison.
+<!-- skillunit:end cli-app-shadow-sampling -->
+
+<!-- skillunit:start cli-app-capture-inspect -->
+To capture traffic with only the original server running, start
+`rust-anything app capture --upstream <IP:PORT> --out <dir>`. Choose `--listen <port>`
+or let the tool pick a free loopback port. Send clients to the listener address printed
+on stderr. It forwards requests to the upstream and saves only metadata in `trace.jsonl`
+by default. For synthetic traffic, `--save-cases` saves plaintext replay fixtures.
+
+Review the capture offline with `rust-anything app inspect <dir>`. Filter with `--method`,
+`--status`, `--min-ms` and `--limit`. Use `--show-case <N>` without those filters only
+for an exchange saved with `--save-cases`. Skipped exchanges have no fixture to show.
+<!-- skillunit:end cli-app-capture-inspect -->
+
 Report to the user: replay results, gate results for every crate, speed against the original, and
 every known behavior difference. The user decides the cutover. Leave the original in place as
 reference until they say otherwise.
@@ -264,3 +342,31 @@ interactive bash script that walks them through one step at a time, says what to
 waits for Enter, checks the result where a command can (the new binary answers, a health route is
 up), and offers the way back at each step (the original kept beside the new app). Tell the user
 to run it.
+
+## Rules
+
+1. Never declare the port finished, propose the switch-over or write a final report while
+   `rust-anything obligations <repo> --check` lists a blocker or fails. The report gives the exact
+   count of blockers AND the list of what a decision closed instead of a case: the items waived,
+   the families attested and the obligations bound by hand. The `obligations_check` tool returns
+   them as `waived`, `attested` and `closed_by_binding`; with the CLI, read `obligations <repo>
+   --check --json` (`waived`, `attested`) and `obligations <repo> --evidence` (the entries in the
+   state `declared`).
+2. Never run `rust-anything obligations waive` or `obligations attest` on your own initiative,
+   and never write a binding on your own either: waiving an obligation, attesting a family and
+   binding cases to an obligation are the user's decisions, and the reason is theirs. Present
+   each item to the user (its id, what it is, the candidate entry; for a binding the obligation,
+   the case and the reason); the user decides item by item. Never use a `*` pattern to waive what
+   the user has not seen.
+3. Never delete or hand-edit `rust/obligations-decisions.toml`, `rust/obligations-fallbacks.jsonl`
+   or the ADRs that `waive` and `attest` wrote in `rust/DECISIONS.md` (the ADRs you write yourself
+   in step 1 are yours). A binding is one `[[bind]]` table in `rust/obligations-bindings.toml`
+   with three keys, all required: `obligation` (an id from the ledger, bound once), `cases` (a
+   non-empty array of case references: `cli:<name>`, `http:<name>` or `unit:<crate>:<line>`, of
+   cases that exist and are not skipped) and `reason` (why the cases exercise the obligation).
+   It holds even for a case that failed or never reached the obligation, and it leaves no ADR and
+   no decision entry: that is why it is the user's call, to be written only on their yes and
+   never to a case that fails or does not reach the obligation.
+4. Never change a recorded case to make a port match; changing one needs the user's approval
+   (step 7). Narrowing a `...` wildcard or normalizing noise in a case (step 3) is not that: it
+   follows the user's answer on each `order` or `lines` case.
