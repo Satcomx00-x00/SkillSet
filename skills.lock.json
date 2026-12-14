@@ -4,15 +4,15 @@
     "skillset-mattpocock-code-review": {
       "repo": "mattpocock/skills",
       "ref": "main",
-      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
       "path": "skills/engineering/code-review",
       "license": "MIT License",
-      "integrity": "sha256-mX2dM5jts20b+GclZmfnabe/XmwYGAHblOEvyDmurEE="
+      "integrity": "sha256-w4D2ynf1IG3Hpg9qmBpxpHA8qdMCp/kFNV9BSX0ADew="
     },
     "skillset-mattpocock-codebase-design": {
       "repo": "mattpocock/skills",
       "ref": "main",
-      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
       "path": "skills/engineering/codebase-design",
       "license": "MIT License",
       "integrity": "sha256-/ceTrXSpmKYWoH5XtyGUaMIkomh1V/1r+4rcOAuPysQ="
@@ -20,7 +20,7 @@
     "skillset-mattpocock-diagnosing-bugs": {
       "repo": "mattpocock/skills",
       "ref": "main",
-      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
       "path": "skills/engineering/diagnosing-bugs",
       "license": "MIT License",
       "integrity": "sha256-KRcSPHLOmqh/dPwpP7nPhLmIMkWtfK4s8FFaKLByAks="
@@ -28,23 +28,23 @@
     "skillset-mattpocock-setup-matt-pocock-skills": {
       "repo": "mattpocock/skills",
       "ref": "main",
-      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
       "path": "skills/engineering/setup-matt-pocock-skills",
       "license": "MIT License",
-      "integrity": "sha256-vsSjDhzYlUW0OD9Ht41dkOyOP4ft6kgiIpykEm/nkNk="
+      "integrity": "sha256-Owp+Q+nCg2wtXpupyzahsziZXyC/voNoKJRC1KeDt9E="
     },
     "skillset-mattpocock-tdd": {
       "repo": "mattpocock/skills",
       "ref": "main",
-      "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
+      "commit": "dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf",
       "path": "skills/engineering/tdd",
       "license": "MIT License",
-      "integrity": "sha256-co3ml+4DQSSwUAlTBOlctPC9Esj3MKeu7GUKxg82oBg="
+      "integrity": "sha256-uEkOi/O2DDp6h7n1dREM9sT3+rs890zTOgaBLazJHZ0="
     },
     "skillset-ponytail": {
       "repo": "DietrichGebert/ponytail",
       "ref": "main",
-      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "commit": "5cc61361772831d090f2f4c37129580d3be692ff",
       "path": "skills/ponytail",
       "license": "MIT License",
       "integrity": "sha256-ZQWbh/OVgd94ScoUndC8zg9XK9OyL8nE06pnBlo6yDE="
@@ -52,10 +52,10 @@
     "skillset-ponytail-review": {
       "repo": "DietrichGebert/ponytail",
       "ref": "main",
-      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "commit": "5cc61361772831d090f2f4c37129580d3be692ff",
       "path": "skills/ponytail-review",
       "license": "MIT License",
-      "integrity": "sha256-ILM0B1SII62tiNfg08l4P12OvUWYVkjsgujs7IQ28is="
+      "integrity": "sha256-TZlz1JdQQraMx+59FkhqnfKMfYn5aBDiKJ9ek0r1tsA="
     }
   }
 }
